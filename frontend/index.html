@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>StyleSense</h1>
+<button onclick="generate()">Generate Outfit</button>
+<pre id="out"></pre>
+
+<script>
+function generate() {
+  fetch("http://127.0.0.1:5000/generate-outfit", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({})
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("out").innerText = JSON.stringify(data, null, 2);
+  });
+}
+</script>
+</body>
+</html>
